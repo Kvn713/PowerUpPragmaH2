@@ -19,11 +19,11 @@ public class ApplicationUseCase {
     private final LoanTypeRepository loanTypeRepository;
     private final UserConsumerRepository userConsumerRepository;
 
-    public Mono<Application> newCredit(Application application) {
+    public Mono<Application> newCredit(Application application, String token) {
         application.setIdApplication(UUID.randomUUID());
         application.setIdStatus(1L);
 
-        return userConsumerRepository.getClientByDocument(application.getDocument())
+        return userConsumerRepository.getClientByDocument(application.getDocument(), token)
                 .flatMap(user -> application.getEmail().equals(user.getEmail())
                         ? validateLoanType(application.getLoanType())
                         .flatMap(loan -> {

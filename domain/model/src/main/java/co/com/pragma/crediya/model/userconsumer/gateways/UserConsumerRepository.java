@@ -5,6 +5,6 @@ import reactor.core.publisher.Mono;
 
 public interface UserConsumerRepository {
 
-    Mono<UserConsumer> getClientByDocument(String document);
+    Mono<UserConsumer> getClientByDocument(String document, String token);
 
 }

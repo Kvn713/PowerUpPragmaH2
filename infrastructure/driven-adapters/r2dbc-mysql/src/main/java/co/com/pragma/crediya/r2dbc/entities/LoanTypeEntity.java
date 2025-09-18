@@ -1,6 +1,7 @@
 package co.com.pragma.crediya.r2dbc.entities;
 
 import lombok.*;
+import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
@@ -13,6 +14,7 @@ import java.util.UUID;
 @Setter
 @Builder
 public class LoanTypeEntity {
+    @Id
     @Column("id_loan_type")
     private Long idLoanType;
     private String name;
