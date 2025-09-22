@@ -55,13 +55,8 @@ public class Handler {
 
         log.info("GET /api/v1/solicitud page={}, size={}, loanTypeId={}, status={}", pageCount, size, idLoanType, idStatus);
 
-        return returnApplicationListUseCase.applicationList(
-                        pageCount,
-                        size,
-                        idLoanType,
-                        idStatus,
+        return returnApplicationListUseCase.applicationList(pageCount, size, idLoanType, idStatus,
                         serverRequest.headers().firstHeader("Authorization"))
-                //.map(applicationDTOMapper::toResponse)
                 .map(data -> new ResponseApplicationListDTO(
                         data.getId(),
                         data.getAmount(),
@@ -83,6 +78,5 @@ public class Handler {
                         .contentType(MediaType.APPLICATION_JSON)
                         .bodyValue(e.getMessage()));
     }
-
 
 }

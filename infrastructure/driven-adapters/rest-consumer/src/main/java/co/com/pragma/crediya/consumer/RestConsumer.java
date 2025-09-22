@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.net.URI;
+
 @Service
 @RequiredArgsConstructor
 public class RestConsumer implements UserConsumerRepository {
@@ -21,11 +23,13 @@ public class RestConsumer implements UserConsumerRepository {
     public Mono<UserConsumer> getClientByDocument(String document, String token) {
         return client
                 .get()
-                .uri(url -> url
-                        .path("/consult_by_document")
+                .uri(uriBuilder -> uriBuilder
+                        .path("/api/v1/consult_by_document")
                         .queryParam("document", document)
-                        .build())
-                .header(HttpHeaders.AUTHORIZATION, token)
+                        .build()
+                )
+                //.uri("/api/v1/consult_by_document?document={document}", document)
+                .headers(h -> h.setBearerAuth(token))
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, response ->
                         response.bodyToMono(String.class).defaultIfEmpty("")

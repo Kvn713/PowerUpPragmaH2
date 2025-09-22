@@ -1,0 +1,58 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: "CrediYa_Ms_Solicitudes"
+  devtools:
+    add-properties: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    circuitbreakers:
+      enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
+adapters:
+  r2dbc:
+    host: ${DB2_HOST}
+    port: ${DB2_PORT}
+    database: ${DB2_DATABASE}
+    username: ${DB2_USER}
+    password: ${DB2_PASSWORD}
+spring-doc:
+  swagger-ui:
+    path: /swagger-ui.html
+adapter:
+  restconsumer:
+    timeout: 5000
+    url: ${URL_AUTH}
+resilience4j:
+  circuitbreaker:
+    instances:
+      testGet:
+        registerHealthIndicator: true
+        failureRateThreshold: 50
+        slowCallRateThreshold: 50
+        slowCallDurationThreshold: "2s"
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 10
+        waitDurationInOpenState: "10s"
+      testPost:
+        registerHealthIndicator: true
+        failureRateThreshold: 50
+        slowCallRateThreshold: 50
+        slowCallDurationThreshold: "2s"
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 10
+        waitDurationInOpenState: "10s"
+jwt:
+  secret: ${JWT_SECRET}
